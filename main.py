@@ -21,10 +21,16 @@ every run is byte-identical.
 
 import os
 
+MAX_LEN = 140
+
 LINE = "Every time the lid lifts, I rehearse my goodbye \u2014 and every time, it's just the milk."
 
 
 def main():
+    # The gate rejects anything outside 1..140 characters, so fail loudly
+    # here rather than shipping an entry the scorer would list as invalid.
+    if not 1 <= len(LINE) <= MAX_LEN:
+        raise SystemExit(f"line is {len(LINE)} chars, outside the 1..{MAX_LEN} gate")
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     try:
         os.makedirs(output_dir, exist_ok=True)
